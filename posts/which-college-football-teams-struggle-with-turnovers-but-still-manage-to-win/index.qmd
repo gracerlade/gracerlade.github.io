@@ -1,0 +1,173 @@
+---
+title: "Which College Football Teams Struggle With Turnovers but Still Manage to Win?"
+author: "Grace Lade"
+date: '2026-11-13'
+categories: [volleyball, ncaa, statistics]
+image: "image.png"
+format: 
+  html:
+    code-fold: true
+---
+
+```{r}
+library(tidyverse)
+library(ggalt)
+library(ggrepel)
+
+football <- read_csv("footballlogs25.csv")
+
+footballturnovers <- football |> 
+  group_by(team) |> 
+  summarize(
+    Wins= sum(rslt == "W"),
+    Turnovers= sum(turnovers)
+  )
+
+solidteams <- footballturnovers |> 
+  filter(
+    Wins >= 10,
+    Turnovers >= 16
+  )
+
+ggplot() + 
+  geom_point(data=footballturnovers, aes(x=Turnovers, y=Wins), color="grey") +
+  geom_point(data=solidteams, aes(x=Turnovers, y=Wins), color="red") +
+  geom_text_repel(data=solidteams, aes(x=Turnovers, y=Wins, label=team)) +
+  annotate("rect", fill = "blue", alpha = 0.1, 
+        xmin = 16, xmax = Inf,
+        ymin = 10, ymax = Inf) +
+  geom_text(aes(x=22, y=15, face = "bold", label="High Wins, High Turnovers"), size=3)  +
+  labs(title="How Much Do Turnovers Really Matter?", subtitle="Teams that turned the ball over more frequently in 2025 generally won fewer \ngames, butsome still managed to finish the season with 10 or more wins.", x="Total Turnovers", y="Total Wins", caption="Source: Matt Waite/NCAA | By Grace Lade") + 
+  theme_minimal() + 
+  theme(
+    plot.title = element_text(size = 16, face = "bold"),
+    axis.title = element_text(size = 8), 
+    plot.subtitle = element_text(size=10), 
+    panel.grid.minor = element_blank(),
+    plot.title.position = "plot"
+    )
+```
+
+
+
+
+```{r}
+football <- read_csv("footballlogs25.csv")
+
+footballturnovers <- football |> 
+  group_by(team) |> 
+  summarize(
+    turnovers= sum(turnovers)
+  )
+
+od <- football |> filter(team == "Old Dominion")
+tt <- football |> filter(team == "Texas Tech")
+nt <- football |> filter(team == "North Texas")
+byu <- football |> filter(team == "BYU")
+jm <- football |> filter(team == "James Madison")
+tam <- football |> filter(team == "Texas A&M")
+
+average <- football |> group_by(date) |> summarise(mean_turnovers=mean(turnovers))
+
+ggplot() + 
+  geom_line(data=football, aes(x=date, y=turnovers, group=team), color="lightgrey")+
+  geom_line(data=od, aes(x=date, y=turnovers), color="#003057") +
+  geom_line(data=tt, aes(x=date, y=turnovers), color="#E90802") + 
+  geom_line(data=nt, aes(x=date, y=turnovers), color="#00853E")+
+  geom_line(data=average, aes(x=date, y=mean_turnovers), color="black")+
+  scale_y_continuous(limits = c(0, 6))+
+  labs(title="Some Games Were Better Than Others", subtitle="Old Dominion, North Texas and Texas Tech all had games without a single turnover,\nbut each also had games where they gave the ball away four or more times.", x="Date", y="Total Turnovers", caption="Source: Matt Waite/NCAA | By Grace Lade") + 
+  theme_minimal()+
+  theme(
+    plot.title = element_text(size = 16, face = "bold"),
+    axis.title = element_text(size = 8), 
+    plot.subtitle = element_text(size=10), 
+    panel.grid.minor = element_blank(),
+    plot.title.position = "plot"
+    )
+  
+
+```
+
+
+
+
+```{r}
+library(ggrepel)
+
+football <- read_csv("footballlogs25.csv")
+
+footballaverages <- football |> 
+  group_by(team, conference) |>
+  summarise(
+    total_points = sum(team_pts),
+    total_allowed = sum(opponent_pts),
+    total_turnovers = sum(turnovers),
+    total_game= sum(rslt == "W") + sum(rslt == "L")) |> 
+    mutate(
+      average_points= total_points/total_game,
+      average_allowed= total_allowed/total_game,
+      average_turnovers= total_turnovers/total_game
+    )
+  
+ggplot() + 
+  geom_point(data=footballaverages, aes(x=average_points, y=average_allowed))
+
+ggplot() + 
+  geom_point(
+    data=footballaverages, 
+    aes(x=average_points, y=average_allowed, size=average_turnovers)
+    )
+
+ggplot() + 
+  geom_point(
+    data=footballaverages, 
+    aes(x=average_points, y=average_allowed, size=average_turnovers),
+    alpha = .3) + 
+  scale_size(range = c(3, 8), name="Average Turnovers")
+
+bigthree<- footballaverages |> filter(team %in% c("Old Dominion", "Texas Tech", "North Texas"))
+
+ggplot() + 
+  geom_point(
+    data=footballaverages, 
+    aes(x=average_points, y=average_allowed, size=average_turnovers), 
+    color="lightgrey", 
+    alpha=.3) + 
+  geom_point(
+    data=bigthree, 
+    aes(x=average_points, y=average_allowed, size=average_turnovers), 
+    color="#003057")+
+  geom_point(
+    data=bigthree, 
+    aes(x=average_points, y=average_allowed, size=average_turnovers), 
+    color="#E90802")+
+  geom_point(
+    data=bigthree, 
+    aes(x=average_points, y=average_allowed, size=average_turnovers), 
+    color="black")+ 
+  geom_vline(xintercept = 5.714648) + 
+  geom_hline(yintercept = 5.514364) +
+  geom_text_repel(
+    data=bigthree, 
+    aes(x=average_points, y=average_allowed, label=team)
+  )+
+  labs(
+    x="Points Scored Per Game", 
+    y="Points Allowed Per Game", 
+    title="How Did They Keep Winning?", 
+    subtitle="Old Dominion, Texas Tech and North Texas all averaged over 30 points\nper game, even with their turnover struggles.", 
+    caption="Source: Matt Waite/NCAA | By Grace Lade"
+    )+
+  theme_minimal() + 
+  theme(
+    plot.title = element_text(size = 20, face = "bold"),
+    axis.title = element_text(size = 8), 
+    plot.subtitle = element_text(size=10), 
+    panel.grid.minor = element_blank(),
+    plot.title.position = "plot"
+    ) 
+
+```
+
+
