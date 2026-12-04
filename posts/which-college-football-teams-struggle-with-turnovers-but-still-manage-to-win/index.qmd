@@ -9,6 +9,8 @@ format:
     code-fold: true
 ---
 
+It’s easy to assume that a team’s record tells you everything you need to know about how successful or unsuccessful a season was. But in college football, there are multiple kinds of plays and errors that play into it, such as turnovers. Having possession of the ball and finding a way to give it up whether that’s a fumble or interception can really alter the outcome of a game. Changing a winning possession to a losing one. However, there are multiple teams in the 2025 season that somehow managed to finish with multiple wins despite the higher than average number of turnovers across the country in the NCAA.
+
 ```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 library(ggalt)
