@@ -10,7 +10,7 @@
 <atom:link href="https://your-website-url.example.com/index.xml" rel="self" type="application/rss+xml"/>
 <description>A blog about sports and data</description>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Fri, 13 Nov 2026 06:00:00 GMT</lastBuildDate>
+<lastBuildDate>Fri, 04 Dec 2026 06:00:00 GMT</lastBuildDate>
 <item>
   <title>Which College Football Teams Struggle With Turnovers but Still Manage to Win?</title>
   <dc:creator>Grace Lade</dc:creator>
@@ -21,6 +21,7 @@
 
 
 
+<p>It’s easy to assume that a team’s record tells you everything you need to know about how successful or unsuccessful a season was. But in college football, there are multiple kinds of plays and errors that play into it, such as turnovers. Having possession of the ball and finding a way to give it up whether that’s a fumble or interception can really alter the outcome of a game. Changing a winning possession to a losing one. However, there are multiple teams in the 2025 season that somehow managed to finish with multiple wins despite the higher than average number of turnovers across the country in the NCAA.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -293,38 +294,31 @@ font-style: inherit;">"plot"</span></span>
 </div>
 </div>
 </div>
+<p>Most of the time, when you think of teams with lots of turnovers, you assume they aren’t winning as many games. However, there are a few outliers, especially those that are within the shaded region of the graph. Old Dominion finished with 10 wins and over 20 turnovers throughout the season, with North Texas and Texas Tech right behind with over 10 wins and between 18 and 20 turnovers. What really sticks out on the graph is how many teams finished with half as many turnovers in a season but somehow managed to not secure a winning record. BYU, Texas A&amp;M, James Madison, Oklahoma, Tulane, Kennesaw State, &amp; Nevada-Las Vegas all fell within the shaded area too, but with a little less interesting statistics.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1">football <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">read_csv</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"footballlogs25.csv"</span>)</span>
-<span id="cb2-2"></span>
-<span id="cb2-3">footballturnovers <span class="ot" style="color: #003B4F;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1">footballturnovers <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> football <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">|&gt;</span> </span>
-<span id="cb2-4">  <span class="fu" style="color: #4758AB;
+<span id="cb2-2">  <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">group_by</span>(team) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">|&gt;</span> </span>
-<span id="cb2-5">  <span class="fu" style="color: #4758AB;
+<span id="cb2-3">  <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">summarize</span>(</span>
-<span id="cb2-6">    <span class="at" style="color: #657422;
+<span id="cb2-4">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">turnovers=</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">sum</span>(turnovers)</span>
-<span id="cb2-7">  )</span>
-<span id="cb2-8"></span>
-<span id="cb2-9">od <span class="ot" style="color: #003B4F;
+<span id="cb2-5">  )</span>
+<span id="cb2-6"></span>
+<span id="cb2-7">od <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> football <span class="sc" style="color: #5E5E5E;
 background-color: null;
@@ -335,7 +329,7 @@ background-color: null;
 font-style: inherit;">==</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Old Dominion"</span>)</span>
-<span id="cb2-10">tt <span class="ot" style="color: #003B4F;
+<span id="cb2-8">tt <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> football <span class="sc" style="color: #5E5E5E;
 background-color: null;
@@ -346,7 +340,7 @@ background-color: null;
 font-style: inherit;">==</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Texas Tech"</span>)</span>
-<span id="cb2-11">nt <span class="ot" style="color: #003B4F;
+<span id="cb2-9">nt <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> football <span class="sc" style="color: #5E5E5E;
 background-color: null;
@@ -357,7 +351,7 @@ background-color: null;
 font-style: inherit;">==</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"North Texas"</span>)</span>
-<span id="cb2-12">byu <span class="ot" style="color: #003B4F;
+<span id="cb2-10">byu <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> football <span class="sc" style="color: #5E5E5E;
 background-color: null;
@@ -368,7 +362,7 @@ background-color: null;
 font-style: inherit;">==</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"BYU"</span>)</span>
-<span id="cb2-13">jm <span class="ot" style="color: #003B4F;
+<span id="cb2-11">jm <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> football <span class="sc" style="color: #5E5E5E;
 background-color: null;
@@ -379,7 +373,7 @@ background-color: null;
 font-style: inherit;">==</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"James Madison"</span>)</span>
-<span id="cb2-14">tam <span class="ot" style="color: #003B4F;
+<span id="cb2-12">tam <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> football <span class="sc" style="color: #5E5E5E;
 background-color: null;
@@ -390,8 +384,8 @@ background-color: null;
 font-style: inherit;">==</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Texas A&amp;M"</span>)</span>
-<span id="cb2-15"></span>
-<span id="cb2-16">average <span class="ot" style="color: #003B4F;
+<span id="cb2-13"></span>
+<span id="cb2-14">average <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> football <span class="sc" style="color: #5E5E5E;
 background-color: null;
@@ -406,13 +400,13 @@ background-color: null;
 font-style: inherit;">mean_turnovers=</span><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">mean</span>(turnovers))</span>
-<span id="cb2-17"></span>
-<span id="cb2-18"><span class="fu" style="color: #4758AB;
+<span id="cb2-15"></span>
+<span id="cb2-16"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">ggplot</span>() <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span> </span>
-<span id="cb2-19">  <span class="fu" style="color: #4758AB;
+<span id="cb2-17">  <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">geom_line</span>(<span class="at" style="color: #657422;
 background-color: null;
@@ -431,7 +425,7 @@ background-color: null;
 font-style: inherit;">"lightgrey"</span>)<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span></span>
-<span id="cb2-20">  <span class="fu" style="color: #4758AB;
+<span id="cb2-18">  <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">geom_line</span>(<span class="at" style="color: #657422;
 background-color: null;
@@ -448,7 +442,7 @@ background-color: null;
 font-style: inherit;">"#003057"</span>) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span></span>
-<span id="cb2-21">  <span class="fu" style="color: #4758AB;
+<span id="cb2-19">  <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">geom_line</span>(<span class="at" style="color: #657422;
 background-color: null;
@@ -465,7 +459,7 @@ background-color: null;
 font-style: inherit;">"#E90802"</span>) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span> </span>
-<span id="cb2-22">  <span class="fu" style="color: #4758AB;
+<span id="cb2-20">  <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">geom_line</span>(<span class="at" style="color: #657422;
 background-color: null;
@@ -482,7 +476,7 @@ background-color: null;
 font-style: inherit;">"#00853E"</span>)<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span></span>
-<span id="cb2-23">  <span class="fu" style="color: #4758AB;
+<span id="cb2-21">  <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">geom_line</span>(<span class="at" style="color: #657422;
 background-color: null;
@@ -499,7 +493,7 @@ background-color: null;
 font-style: inherit;">"black"</span>)<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span></span>
-<span id="cb2-24">  <span class="fu" style="color: #4758AB;
+<span id="cb2-22">  <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">scale_y_continuous</span>(<span class="at" style="color: #657422;
 background-color: null;
@@ -512,7 +506,7 @@ background-color: null;
 font-style: inherit;">6</span>))<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span></span>
-<span id="cb2-25">  <span class="fu" style="color: #4758AB;
+<span id="cb2-23">  <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
 background-color: null;
@@ -541,15 +535,15 @@ background-color: null;
 font-style: inherit;">"Source: Matt Waite/NCAA | By Grace Lade"</span>) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span> </span>
-<span id="cb2-26">  <span class="fu" style="color: #4758AB;
+<span id="cb2-24">  <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">theme_minimal</span>()<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span></span>
-<span id="cb2-27">  <span class="fu" style="color: #4758AB;
+<span id="cb2-25">  <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">theme</span>(</span>
-<span id="cb2-28">    <span class="at" style="color: #657422;
+<span id="cb2-26">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">plot.title =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -562,7 +556,7 @@ background-color: null;
 font-style: inherit;">face =</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"bold"</span>),</span>
-<span id="cb2-29">    <span class="at" style="color: #657422;
+<span id="cb2-27">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">axis.title =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -571,7 +565,7 @@ background-color: null;
 font-style: inherit;">size =</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">8</span>), </span>
-<span id="cb2-30">    <span class="at" style="color: #657422;
+<span id="cb2-28">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">plot.subtitle =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -580,17 +574,17 @@ background-color: null;
 font-style: inherit;">size=</span><span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">10</span>), </span>
-<span id="cb2-31">    <span class="at" style="color: #657422;
+<span id="cb2-29">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">panel.grid.minor =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">element_blank</span>(),</span>
-<span id="cb2-32">    <span class="at" style="color: #657422;
+<span id="cb2-30">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">plot.title.position =</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"plot"</span></span>
-<span id="cb2-33">    )</span></code></pre></div></div>
+<span id="cb2-31">    )</span></code></pre></div></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -600,50 +594,39 @@ font-style: inherit;">"plot"</span></span>
 </div>
 </div>
 </div>
+<p>North Texas and Old Dominion had games in October where they turned over the ball 5 times, with Texas Tech following behind and ending their season with 4 turnovers. However, you can see that there are many instances where these teams had games with no turnovers at all. A few bad games is what ultimately played a big role in their high total turnovers.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(ggrepel)</span>
-<span id="cb3-2"></span>
-<span id="cb3-3">football <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">read_csv</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"footballlogs25.csv"</span>)</span>
-<span id="cb3-4"></span>
-<span id="cb3-5">footballaverages <span class="ot" style="color: #003B4F;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1">footballaverages <span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> football <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">|&gt;</span> </span>
-<span id="cb3-6">  <span class="fu" style="color: #4758AB;
+<span id="cb3-2">  <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">group_by</span>(team, conference) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">|&gt;</span></span>
-<span id="cb3-7">  <span class="fu" style="color: #4758AB;
+<span id="cb3-3">  <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">summarise</span>(</span>
-<span id="cb3-8">    <span class="at" style="color: #657422;
+<span id="cb3-4">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">total_points =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">sum</span>(team_pts),</span>
-<span id="cb3-9">    <span class="at" style="color: #657422;
+<span id="cb3-5">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">total_allowed =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">sum</span>(opponent_pts),</span>
-<span id="cb3-10">    <span class="at" style="color: #657422;
+<span id="cb3-6">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">total_turnovers =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">sum</span>(turnovers),</span>
-<span id="cb3-11">    <span class="at" style="color: #657422;
+<span id="cb3-7">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">total_game=</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -662,136 +645,27 @@ background-color: null;
 font-style: inherit;">"L"</span>)) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">|&gt;</span> </span>
-<span id="cb3-12">    <span class="fu" style="color: #4758AB;
+<span id="cb3-8">    <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">mutate</span>(</span>
-<span id="cb3-13">      <span class="at" style="color: #657422;
+<span id="cb3-9">      <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">average_points=</span> total_points<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">/</span>total_game,</span>
-<span id="cb3-14">      <span class="at" style="color: #657422;
+<span id="cb3-10">      <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">average_allowed=</span> total_allowed<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">/</span>total_game,</span>
-<span id="cb3-15">      <span class="at" style="color: #657422;
+<span id="cb3-11">      <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">average_turnovers=</span> total_turnovers<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">/</span>total_game</span>
-<span id="cb3-16">    )</span>
-<span id="cb3-17">  </span>
-<span id="cb3-18"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ggplot</span>() <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> </span>
-<span id="cb3-19">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">geom_point</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">data=</span>footballaverages, <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">x=</span>average_points, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">y=</span>average_allowed))</span></code></pre></div></div>
-</details>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="https://your-website-url.example.com/posts/which-college-football-teams-struggle-with-turnovers-but-still-manage-to-win/index_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ggplot</span>() <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> </span>
-<span id="cb4-2">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">geom_point</span>(</span>
-<span id="cb4-3">    <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">data=</span>footballaverages, </span>
-<span id="cb4-4">    <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">x=</span>average_points, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">y=</span>average_allowed, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">size=</span>average_turnovers)</span>
-<span id="cb4-5">    )</span></code></pre></div></div>
-</details>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="https://your-website-url.example.com/posts/which-college-football-teams-struggle-with-turnovers-but-still-manage-to-win/index_files/figure-html/unnamed-chunk-3-2.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ggplot</span>() <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> </span>
-<span id="cb5-2">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">geom_point</span>(</span>
-<span id="cb5-3">    <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">data=</span>footballaverages, </span>
-<span id="cb5-4">    <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">x=</span>average_points, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">y=</span>average_allowed, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">size=</span>average_turnovers),</span>
-<span id="cb5-5">    <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">alpha =</span> .<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">3</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> </span>
-<span id="cb5-6">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">scale_size</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">range =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">8</span>), <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">name=</span><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Average Turnovers"</span>)</span></code></pre></div></div>
-</details>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="https://your-website-url.example.com/posts/which-college-football-teams-struggle-with-turnovers-but-still-manage-to-win/index_files/figure-html/unnamed-chunk-3-3.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1">bigthree<span class="ot" style="color: #003B4F;
+<span id="cb3-12">    )</span>
+<span id="cb3-13"></span>
+<span id="cb3-14">bigthree<span class="ot" style="color: #003B4F;
 background-color: null;
 font-style: inherit;">&lt;-</span> footballaverages <span class="sc" style="color: #5E5E5E;
 background-color: null;
@@ -808,19 +682,19 @@ background-color: null;
 font-style: inherit;">"Texas Tech"</span>, <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"North Texas"</span>))</span>
-<span id="cb6-2"></span>
-<span id="cb6-3"><span class="fu" style="color: #4758AB;
+<span id="cb3-15"></span>
+<span id="cb3-16"><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">ggplot</span>() <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span> </span>
-<span id="cb6-4">  <span class="fu" style="color: #4758AB;
+<span id="cb3-17">  <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">geom_point</span>(</span>
-<span id="cb6-5">    <span class="at" style="color: #657422;
+<span id="cb3-18">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">data=</span>footballaverages, </span>
-<span id="cb6-6">    <span class="fu" style="color: #4758AB;
+<span id="cb3-19">    <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
 background-color: null;
@@ -829,25 +703,25 @@ background-color: null;
 font-style: inherit;">y=</span>average_allowed, <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">size=</span>average_turnovers), </span>
-<span id="cb6-7">    <span class="at" style="color: #657422;
+<span id="cb3-20">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">color=</span><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"lightgrey"</span>, </span>
-<span id="cb6-8">    <span class="at" style="color: #657422;
+<span id="cb3-21">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">alpha=</span>.<span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">3</span>) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span> </span>
-<span id="cb6-9">  <span class="fu" style="color: #4758AB;
+<span id="cb3-22">  <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">geom_point</span>(</span>
-<span id="cb6-10">    <span class="at" style="color: #657422;
+<span id="cb3-23">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">data=</span>bigthree, </span>
-<span id="cb6-11">    <span class="fu" style="color: #4758AB;
+<span id="cb3-24">    <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
 background-color: null;
@@ -856,20 +730,20 @@ background-color: null;
 font-style: inherit;">y=</span>average_allowed, <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">size=</span>average_turnovers), </span>
-<span id="cb6-12">    <span class="at" style="color: #657422;
+<span id="cb3-25">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">color=</span><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"#003057"</span>)<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span></span>
-<span id="cb6-13">  <span class="fu" style="color: #4758AB;
+<span id="cb3-26">  <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">geom_point</span>(</span>
-<span id="cb6-14">    <span class="at" style="color: #657422;
+<span id="cb3-27">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">data=</span>bigthree, </span>
-<span id="cb6-15">    <span class="fu" style="color: #4758AB;
+<span id="cb3-28">    <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
 background-color: null;
@@ -878,20 +752,20 @@ background-color: null;
 font-style: inherit;">y=</span>average_allowed, <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">size=</span>average_turnovers), </span>
-<span id="cb6-16">    <span class="at" style="color: #657422;
+<span id="cb3-29">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">color=</span><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"#E90802"</span>)<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span></span>
-<span id="cb6-17">  <span class="fu" style="color: #4758AB;
+<span id="cb3-30">  <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">geom_point</span>(</span>
-<span id="cb6-18">    <span class="at" style="color: #657422;
+<span id="cb3-31">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">data=</span>bigthree, </span>
-<span id="cb6-19">    <span class="fu" style="color: #4758AB;
+<span id="cb3-32">    <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
 background-color: null;
@@ -900,14 +774,14 @@ background-color: null;
 font-style: inherit;">y=</span>average_allowed, <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">size=</span>average_turnovers), </span>
-<span id="cb6-20">    <span class="at" style="color: #657422;
+<span id="cb3-33">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">color=</span><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"black"</span>)<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span> </span>
-<span id="cb6-21">  <span class="fu" style="color: #4758AB;
+<span id="cb3-34">  <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">geom_vline</span>(<span class="at" style="color: #657422;
 background-color: null;
@@ -916,7 +790,7 @@ background-color: null;
 font-style: inherit;">5.714648</span>) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span> </span>
-<span id="cb6-22">  <span class="fu" style="color: #4758AB;
+<span id="cb3-35">  <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">geom_hline</span>(<span class="at" style="color: #657422;
 background-color: null;
@@ -925,13 +799,13 @@ background-color: null;
 font-style: inherit;">5.514364</span>) <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span></span>
-<span id="cb6-23">  <span class="fu" style="color: #4758AB;
+<span id="cb3-36">  <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">geom_text_repel</span>(</span>
-<span id="cb6-24">    <span class="at" style="color: #657422;
+<span id="cb3-37">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">data=</span>bigthree, </span>
-<span id="cb6-25">    <span class="fu" style="color: #4758AB;
+<span id="cb3-38">    <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
 background-color: null;
@@ -940,28 +814,28 @@ background-color: null;
 font-style: inherit;">y=</span>average_allowed, <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">label=</span>team)</span>
-<span id="cb6-26">  )<span class="sc" style="color: #5E5E5E;
+<span id="cb3-39">  )<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span></span>
-<span id="cb6-27">  <span class="fu" style="color: #4758AB;
+<span id="cb3-40">  <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">labs</span>(</span>
-<span id="cb6-28">    <span class="at" style="color: #657422;
+<span id="cb3-41">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">x=</span><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Points Scored Per Game"</span>, </span>
-<span id="cb6-29">    <span class="at" style="color: #657422;
+<span id="cb3-42">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">y=</span><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Points Allowed Per Game"</span>, </span>
-<span id="cb6-30">    <span class="at" style="color: #657422;
+<span id="cb3-43">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">title=</span><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"How Did They Keep Winning?"</span>, </span>
-<span id="cb6-31">    <span class="at" style="color: #657422;
+<span id="cb3-44">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">subtitle=</span><span class="st" style="color: #20794D;
 background-color: null;
@@ -970,23 +844,23 @@ background-color: null;
 font-style: inherit;">\n</span><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">per game, even with their turnover struggles."</span>, </span>
-<span id="cb6-32">    <span class="at" style="color: #657422;
+<span id="cb3-45">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">caption=</span><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Source: Matt Waite/NCAA | By Grace Lade"</span></span>
-<span id="cb6-33">    )<span class="sc" style="color: #5E5E5E;
+<span id="cb3-46">    )<span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span></span>
-<span id="cb6-34">  <span class="fu" style="color: #4758AB;
+<span id="cb3-47">  <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">theme_minimal</span>() <span class="sc" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">+</span> </span>
-<span id="cb6-35">  <span class="fu" style="color: #4758AB;
+<span id="cb3-48">  <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">theme</span>(</span>
-<span id="cb6-36">    <span class="at" style="color: #657422;
+<span id="cb3-49">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">plot.title =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -999,7 +873,7 @@ background-color: null;
 font-style: inherit;">face =</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"bold"</span>),</span>
-<span id="cb6-37">    <span class="at" style="color: #657422;
+<span id="cb3-50">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">axis.title =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -1008,7 +882,7 @@ background-color: null;
 font-style: inherit;">size =</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">8</span>), </span>
-<span id="cb6-38">    <span class="at" style="color: #657422;
+<span id="cb3-51">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">plot.subtitle =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
@@ -1017,26 +891,28 @@ background-color: null;
 font-style: inherit;">size=</span><span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">10</span>), </span>
-<span id="cb6-39">    <span class="at" style="color: #657422;
+<span id="cb3-52">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">panel.grid.minor =</span> <span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">element_blank</span>(),</span>
-<span id="cb6-40">    <span class="at" style="color: #657422;
+<span id="cb3-53">    <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">plot.title.position =</span> <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"plot"</span></span>
-<span id="cb6-41">    ) </span></code></pre></div></div>
+<span id="cb3-54">    ) </span></code></pre></div></div>
 </details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="https://your-website-url.example.com/posts/which-college-football-teams-struggle-with-turnovers-but-still-manage-to-win/index_files/figure-html/unnamed-chunk-3-4.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="https://your-website-url.example.com/posts/which-college-football-teams-struggle-with-turnovers-but-still-manage-to-win/index_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
+<p>When you take into account how many points these teams are scoring per game it can make their winning record a bit less surprising. Looking at North Texas, they scored almost 45 points a game. Whereas, Texas Tech was scoring almost 40 points a game but only allowing their opponents to score roughly an impressive 12 points. Old Dominion scored a bit above 30 points a game on average, and allowed a little under 20 points a game for their opponents. When you are scoring more than 10 points a game compared to your opponents, it allows for a bit more wiggle room when it comes to turnover mistakes.</p>
+<p>Turnovers aren’t something any team wants to accept or let happen, but it also goes to show that there is a lot more that goes into a game than simply looking for turnovers. North Texas and Texas Tech both completed their 2025 season with 12 wins, even though they allowed an average of more than 1 turnover a game. Old Dominion ended similarly, with a 10 win season even though they had vastly more turnovers. If these teams had not been scoring the way they were, these records could easily turn from winning seasons to losing seasons.</p>
 
 
 
@@ -1046,7 +922,7 @@ font-style: inherit;">"plot"</span></span>
   <category>ncaa</category>
   <category>statistics</category>
   <guid>https://your-website-url.example.com/posts/which-college-football-teams-struggle-with-turnovers-but-still-manage-to-win/</guid>
-  <pubDate>Fri, 13 Nov 2026 06:00:00 GMT</pubDate>
+  <pubDate>Fri, 04 Dec 2026 06:00:00 GMT</pubDate>
   <media:content url="https://your-website-url.example.com/posts/which-college-football-teams-struggle-with-turnovers-but-still-manage-to-win/image.png" medium="image" type="image/png" height="98" width="144"/>
 </item>
 </channel>
