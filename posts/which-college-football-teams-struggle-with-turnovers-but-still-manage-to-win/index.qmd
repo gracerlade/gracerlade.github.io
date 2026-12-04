@@ -2,14 +2,14 @@
 title: "Which College Football Teams Struggle With Turnovers but Still Manage to Win?"
 author: "Grace Lade"
 date: '2026-11-13'
-categories: [volleyball, ncaa, statistics]
+categories: [football, college, ncaa, statistics]
 image: "image.png"
 format: 
   html:
     code-fold: true
 ---
 
-```{r}
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 library(ggalt)
 library(ggrepel)
@@ -51,7 +51,7 @@ ggplot() +
 
 
 
-```{r}
+```{r message=FALSE, warning=FALSE} 
 football <- read_csv("footballlogs25.csv")
 
 footballturnovers <- football |> 
@@ -92,7 +92,7 @@ ggplot() +
 
 
 
-```{r}
+```{r message=FALSE, warning=FALSE} 
 library(ggrepel)
 
 football <- read_csv("footballlogs25.csv")
@@ -109,24 +109,6 @@ footballaverages <- football |>
       average_allowed= total_allowed/total_game,
       average_turnovers= total_turnovers/total_game
     )
-  
-ggplot() + 
-  geom_point(data=footballaverages, aes(x=average_points, y=average_allowed))
-
-ggplot() + 
-  geom_point(
-    data=footballaverages, 
-    aes(x=average_points, y=average_allowed, size=average_turnovers)
-    )
-
-ggplot() + 
-  geom_point(
-    data=footballaverages, 
-    aes(x=average_points, y=average_allowed, size=average_turnovers),
-    alpha = .3) + 
-  scale_size(range = c(3, 8), name="Average Turnovers")
-
-bigthree<- footballaverages |> filter(team %in% c("Old Dominion", "Texas Tech", "North Texas"))
 
 ggplot() + 
   geom_point(
